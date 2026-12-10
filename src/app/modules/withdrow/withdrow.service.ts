@@ -31,6 +31,18 @@ const createWithdrawService = async (payload: CreateWithdrawPayload) => {
   if (user?.freezeWithdraw)
     throw new Error("Your withdrawal is frozen , please contact admin support");
 
+
+  if (user && user.outOfBalance > 0) {
+    throw new Error("You have an insufficient balance. Please clear it before checking in.");
+  }
+
+  // pending withtraw 
+  const withdraws = await Withdraw_Model.findOne({ userId });
+  if (withdraws?.transactionStatus === 'PENDING') {
+    throw new Error("You can't withdraw before completing your previous withdrawal.");
+  }
+
+
   if (user?.orderRound?.round === "trial" && user?.quantityOfOrders !== 0) {
     throw new Error("You can't withdraw before complete trial orders");
   }
@@ -48,6 +60,8 @@ const createWithdrawService = async (payload: CreateWithdrawPayload) => {
   if (user?.orderRound?.round === "round_two" && user?.quantityOfOrders !== 0) {
     throw new Error("You can't withdraw before complete all orders");
   }
+
+
 
   const withdrawal = user.withdrawalAddressAndMethod;
 

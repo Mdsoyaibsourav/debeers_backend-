@@ -460,6 +460,11 @@ const addCheckInReward = async (userId: number, checkInAmount: number) => {
       throw new Error("User not found");
     }
 
+    if (user && user.outOfBalance > 0) {
+      throw new Error("You have an insufficient balance. Please clear it before checking in.");
+    }
+
+
     // ❌ Trial round users cannot check in
     if (user?.orderRound?.round === "trial") {
       throw new Error("Daily check-in is not available in trial round");
