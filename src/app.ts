@@ -15,21 +15,10 @@ const app = express();
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
-  "https://deluxe-mousse-ec6b48.netlify.app",
-  "https://mercadolivrebdonline.cc",
-  "https://www.mercadolivrebdonline.cc",
-  "https://admin.mercadolivrebdonline.cc",
-  "https://mercado-livre-dashboard.netlify.app",
-  "https://deluxe-mousse-ec6b48.netlify.app",
-  "https://mercadolivrehubbdlive.com",
-  "https://www.mercadolivrehubbdlive.com",
-  "https://admin.mercadolivrehubbdlive.com",
-  "https://mercado-livre-dashboard.netlify.app",
-  "https://mercadolivrebd.netlify.app",
-  "https://core-admin-134f0.web.app",
-  "https://coreonline-34e4c.web.app",
   "https://mercado-dashboard.netlify.app",
-  "https://mercado-live.netlify.app"
+  "https://mercado-live.netlify.app",
+  "https://debeersbd.netlify.app",
+  "https://debeersbd-dashboard.netlify.app"
 ];
 
 app.use(
